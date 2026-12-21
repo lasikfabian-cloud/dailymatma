@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurs Egzaminu Ósmoklasisty — DailyMatma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Bebas Neue"', 'sans-serif'],
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#FAF9F4',
+                        ink: '#0F172A',
+                        cobalt: '#2563EB',
+                        oliveCard: '#182212',
+                        limeAccent: '#84CC16',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F4;
+            color: #0F172A;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cobalt selection:text-white">
+
+    <!-- Pasek górny -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-canvas/90 border-b border-slate-900/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-oliveCard text-limeAccent font-mono text-sm font-bold flex items-center justify-center">∑</span>
+                <span class="font-display text-2xl tracking-wide text-ink">
+                    DAILY<span class="text-cobalt">MATMA</span>
+                </span>
+            </a>
+
+            <div class="flex items-center gap-2.5">
+                <a href="index.html"
+                   class="text-xs sm:text-sm font-semibold text-ink hover:text-cobalt px-3.5 py-2 rounded-xl border border-slate-900/15 bg-white transition">
+                    &larr; Strona główna
+                </a>
+                <a href="https://buy.stripe.com/28EdRbgEBgsncY42BLg7e01" target="_blank" rel="noopener noreferrer"
+                   class="text-xs sm:text-sm font-extrabold text-oliveCard bg-limeAccent hover:bg-lime-400 px-4 py-2 rounded-xl transition">
+                    Kupuję • 119 zł
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 pb-24 space-y-12">
+
+        <!-- GÓRA: po lewo otwarty laptop z kursem, po prawo zakup kursu egzaminu -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Lewa: laptop -->
+            <div class="lg:col-span-7">
+                <div class="mx-auto max-w-2xl">
+                    <div class="bg-[#121611] rounded-t-[28px] p-3 sm:p-4 border-2 border-neutral-800 shadow-2xl">
+                        <div class="w-2.5 h-2.5 rounded-full bg-neutral-700 mx-auto mb-2.5"></div>
+
+                        <div class="bg-[#FAF9F4] rounded-2xl overflow-hidden border border-black/10 aspect-[16/10] p-4 sm:p-5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-full border border-black/5">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <span class="font-mono text-[11px] font-bold text-ink">
+                                    DAILYMATMA • KURS E8
+                                </span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-limeAccent/25 text-oliveCard font-bold">
+                                    DOŻYWOTNI
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-12 gap-3 my-auto py-3">
+                                <div class="col-span-7 bg-oliveCard text-white rounded-2xl p-4 flex flex-col justify-between border border-limeAccent/35">
+                                    <div>
+                                        <div id="laptop-chapter-tag" class="font-mono text-[10px] uppercase tracking-wider text-limeAccent">
+                                            DZIAŁ 01 • WIDEO + ZADANIA
+                                        </div>
+                                        <div id="laptop-chapter-title" class="font-serif text-xl sm:text-2xl font-extrabold mt-1 leading-snug">
+                                            Ułamki
+                                        </div>
+                                        <p id="laptop-chapter-desc" class="text-xs text-neutral-300 mt-2 leading-relaxed">
+                                            Działania na ułamkach zwykłych i dziesiętnych, zamiana postaci oraz zadania egzaminacyjne.
+                                        </p>
+                                    </div>
+                                    <div class="mt-4 flex items-center gap-2">
+                                        <span class="w-7 h-7 rounded-full bg-limeAccent text-oliveCard flex items-center justify-center text-xs font-extrabold">▶</span>
+                                        <span class="font-mono text-[11px] text-neutral-300">Lekcja + zestaw zadań</span>
+                                    </div>
+                                </div>
+
+                                <div id="laptop-mini-list" class="col-span-5 bg-white rounded-2xl p-3 border border-black/5 flex flex-col justify-between gap-1.5 overflow-hidden"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-[11px] text-slate-500 border-t border-black/5 pt-2 font-mono">
+                                <span>9 działów w kursie</span>
+                                <span id="laptop-active-label" class="text-ink font-bold">Aktywny: Ułamki</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Podstawa laptopa -->
+                    <div class="h-4 sm:h-5 bg-gradient-to-b from-neutral-300 to-neutral-400 rounded-b-2xl -mx-3 sm:-mx-5 shadow-lg flex items-start justify-center">
+                        <div class="w-24 sm:w-32 h-1.5 bg-neutral-500/50 rounded-b-lg"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prawa: kup kurs egzaminu -->
+            <div class="lg:col-span-5 bg-oliveCard text-white rounded-[32px] p-8 sm:p-10 border-2 border-limeAccent/45 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-limeAccent/15 text-limeAccent font-mono text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-5">
+                        <span class="w-2 h-2 rounded-full bg-limeAccent"></span>
+                        Dostęp dożywotni
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-4xl font-extrabold text-limeAccent leading-tight">
+                        Kup kurs egzaminu ósmoklasisty
+                    </h1>
+
+                    <p class="mt-3 text-sm sm:text-base text-neutral-300 leading-relaxed">
+                        Pełny dostęp do nagrań wideo i zadań ze wszystkich działów — bez terminu ważności.
+                    </p>
+
+                    <div class="mt-6 pt-6 border-t border-white/15 flex items-baseline gap-3">
+                        <span class="font-mono text-lg text-neutral-500 line-through">300 zł</span>
+                        <span class="font-mono text-4xl sm:text-5xl font-extrabold text-white">119 zł</span>
+                    </div>
+                </div>
+
+                <div class="mt-7 space-y-3">
+                    <a href="https://buy.stripe.com/28EdRbgEBgsncY42BLg7e01" target="_blank" rel="noopener noreferrer"
+                       class="w-full bg-limeAccent hover:bg-lime-400 text-oliveCard font-extrabold text-base py-4 px-6 rounded-2xl transition flex items-center justify-center gap-2 shadow-lg">
+                        Kupuję kurs &rarr;
+                    </a>
+                    <p class="text-center text-xs text-neutral-400 font-mono">
+                        Płatność przez Stripe • BLIK / Karta / Apple Pay
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DÓŁ: kafelki jeden po drugim (wszystkie działy w podanej kolejności) -->
+        <section aria-label="Działy kursu" class="space-y-4">
+            <div class="flex items-end justify-between gap-4 pb-1">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-cobalt">Program</span>
+                    <h2 class="font-display text-4xl sm:text-5xl tracking-wide uppercase text-ink mt-0.5">
+                        Działy w kursie
+                    </h2>
+                </div>
+                <span class="text-xs sm:text-sm text-slate-500">
+                    Kliknij dział, aby podglądnąć go na laptopie
+                </span>
+            </div>
+
+            <div id="chapters-stack" class="flex flex-col gap-4"></div>
+        </section>
+
+    </main>
+
+    <script>
+        const CHAPTERS = [
+            {
+                num: '01',
+                title: 'Ułamki',
+                desc: 'Ułamki zwykłe i dziesiętne, zamiana postaci, porównywanie oraz działania krok po kroku.'
+            },
+            {
+                num: '02',
+                title: 'Potęgi i pierwiastki',
+                desc: 'Własności potęg, notacja wykładnicza, upraszczanie pierwiastków i szacowanie.'
+            },
+            {
+                num: '03',
+                title: 'Procenty',
+                desc: 'Obliczanie procentu z liczby, podwyżki, obniżki, punkty procentowe i zadania z życia.'
+            },
+            {
+                num: '04',
+                title: 'Obliczenia praktyczne',
+                desc: 'Skala, zamiana jednostek, prędkość-droga-czas, proporcje i rachunki w arkuszach.'
+            },
+            {
+                num: '05',
+                title: 'Wyrażenia algebraiczne',
+                desc: 'Redukcja wyrazów podobnych, mnożenie nawiasów, wzory i wyznaczanie wartości.'
+            },
+            {
+                num: '06',
+                title: 'Kąty',
+                desc: 'Kąty przyległe, wierzchołkowe, naprzemianległe, odpowiadające oraz sumy kątów w figurach.'
+            },
+            {
+                num: '07',
+                title: 'Geometria płaska',
+                desc: 'Trójkąty, czworokąty, twierdzenie Pitagorasa, pola, obwody, koła i okręgi.'
+            },
+            {
+                num: '08',
+                title: 'Bryły',
+                desc: 'Graniastosłupy, ostrosłupy, siatki, pola powierzchni całkowitej oraz objętości.'
+            },
+            {
+                num: '09',
+                title: 'Diagramy i wykresy',
+                desc: 'Odczytywanie danych z tabel, słupków, wykresów liniowych oraz średnia arytmetyczna.'
+            }
+        ];
+
+        let activeIndex = 0;
+
+        function renderLaptop() {
+            const ch = CHAPTERS[activeIndex];
+            document.getElementById('laptop-chapter-tag').textContent = `DZIAŁ ${ch.num} • WIDEO + ZADANIA`;
+            document.getElementById('laptop-chapter-title').textContent = ch.title;
+            document.getElementById('laptop-chapter-desc').textContent = ch.desc;
+            document.getElementById('laptop-active-label').textContent = `Aktywny: ${ch.title}`;
+
+            const miniList = document.getElementById('laptop-mini-list');
+            miniList.innerHTML = CHAPTERS.slice(0, 5).map((item, idx) => `
+                <button type="button" onclick="selectChapter(${idx})"
+                        class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center justify-between transition ${
+                            idx === activeIndex
+                                ? 'bg-cobalt text-white'
+                                : 'bg-canvas text-ink hover:bg-blue-50'
+                        }">
+                    <span class="truncate">${item.num}. ${item.title}</span>
+                    <span class="font-mono text-[9px] opacity-80">${idx === activeIndex ? '▶' : 'PDF'}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderStack() {
+            const stack = document.getElementById('chapters-stack');
+            stack.innerHTML = CHAPTERS.map((ch, idx) => {
+                const isActive = idx === activeIndex;
+                return `
+                    <article onclick="selectChapter(${idx})"
+                             class="cursor-pointer rounded-[26px] p-6 sm:p-7 border transition flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                                 isActive
+                                     ? 'bg-white border-2 border-cobalt shadow-[0_14px_35px_-24px_rgba(37,99,235,0.45)]'
+                                     : 'bg-white border-slate-900/10 hover:border-cobalt/40'
+                             }">
+                        <div class="space-y-1">
+                            <div class="font-mono text-xs font-bold text-cobalt">DZIAŁ ${ch.num}</div>
+                            <h3 class="font-serif text-2xl font-extrabold text-ink">${ch.title}</h3>
+                            <p class="text-sm text-slate-600 max-w-2xl">${ch.desc}</p>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <span class="font-mono text-xs font-semibold px-3 py-1.5 rounded-xl bg-canvas text-ink border border-slate-900/10">
+                                Wideo + zadania
+                            </span>
+                            <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-xl ${
+                                isActive ? 'bg-oliveCard text-limeAccent' : 'bg-blue-50 text-cobalt'
+                            }">
+                                ${isActive ? 'Na laptopie' : 'Podgląd'}
+                            </span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function selectChapter(idx) {
+            activeIndex = idx;
+            renderLaptop();
+            renderStack();
+        }
+
+        renderLaptop();
+        renderStack();
+    </script>
+</body>
+</html>
