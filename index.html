@@ -6,24 +6,24 @@
     <title>DailyMatma — Matematyka, którą naprawdę rozumiesz</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
+                        display: ['"Bebas Neue"', 'sans-serif'],
                         serif: ['Fraunces', 'Georgia', 'serif'],
                         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
-                        canvas: '#EFF5FF',
-                        ink: '#0B1938',
-                        primaryBlue: '#2563EB',
-                        deepBlue: '#1D4ED8',
-                        buyGreen: '#4ADE80',
-                        buyGreenHover: '#22C55E',
+                        canvas: '#FAF9F4',
+                        ink: '#0F172A',
+                        cobalt: '#2563EB',
+                        oliveCard: '#182212',
+                        limeAccent: '#84CC16',
                     }
                 }
             }
@@ -31,144 +31,202 @@
     </script>
     <style>
         body {
-            background-color: #EFF5FF;
-            color: #0B1938;
-            background-image:
-                radial-gradient(circle at 10% 6%, rgba(37, 99, 235, 0.14), transparent 40%),
-                radial-gradient(circle at 92% 16%, rgba(74, 222, 128, 0.12), transparent 36%);
+            background-color: #FAF9F4;
+            color: #0F172A;
+        }
+        .faq-slide-enter {
+            opacity: 0;
+            transform: translateX(var(--slide-from, 28px));
+        }
+        .faq-slide-active {
+            opacity: 1;
+            transform: translateX(0);
+            transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
         }
     </style>
 </head>
-<body class="antialiased selection:bg-primaryBlue selection:text-white">
+<body class="antialiased selection:bg-cobalt selection:text-white">
 
     <!-- Pasek górny -->
-    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 border-b border-blue-900/10">
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-canvas/90 border-b border-slate-900/10">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
             <a href="index.html" class="flex items-center gap-2.5">
-                <span class="w-9 h-9 rounded-xl bg-primaryBlue text-white font-mono text-sm font-bold flex items-center justify-center shadow-sm">∑</span>
-                <span class="font-serif text-xl sm:text-2xl font-extrabold tracking-tight text-ink">
-                    Daily<span class="text-primaryBlue">Matma</span>
+                <span class="w-9 h-9 rounded-xl bg-oliveCard text-limeAccent font-mono text-sm font-bold flex items-center justify-center">∑</span>
+                <span class="font-display text-2xl tracking-wide text-ink">
+                    DAILY<span class="text-cobalt">MATMA</span>
                 </span>
             </a>
 
             <div class="flex items-center gap-2.5">
                 <a href="https://www.tiktok.com/@dailymatma335" target="_blank" rel="noopener noreferrer"
-                   class="text-xs sm:text-sm font-semibold text-ink hover:text-primaryBlue px-3.5 py-2 rounded-xl border border-blue-900/15 bg-white transition">
+                   class="text-xs sm:text-sm font-semibold text-ink hover:text-cobalt px-3.5 py-2 rounded-xl border border-slate-900/15 bg-white transition">
                     TikTok
                 </a>
                 <a href="zadania.html"
-                   class="text-xs sm:text-sm font-semibold text-ink hover:text-primaryBlue px-3.5 py-2 rounded-xl border border-blue-900/15 bg-white transition">
+                   class="text-xs sm:text-sm font-semibold text-ink hover:text-cobalt px-3.5 py-2 rounded-xl border border-slate-900/15 bg-white transition">
                     Spis treści
                 </a>
             </div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-12 pb-24 space-y-10">
+    <main class="max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-12 pb-24 space-y-12">
 
         <!-- HERO -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch min-h-[360px]">
-            <div class="lg:col-span-7 bg-white rounded-[32px] p-8 sm:p-12 border border-blue-900/10 shadow-[0_20px_50px_-28px_rgba(29,78,216,0.35)] flex flex-col justify-center">
-                <div class="inline-flex items-center gap-2 w-fit px-3.5 py-1.5 rounded-full bg-blue-50 border border-primaryBlue/20 text-primaryBlue font-mono text-xs font-bold mb-5">
-                    <span class="w-2 h-2 rounded-full bg-primaryBlue"></span>
-                    EGZAMIN ÓSMOKLASISTY • DOSTĘP DOŻYWOTNI
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+            <div class="lg:col-span-7 bg-white rounded-[32px] p-8 sm:p-11 border border-slate-900/10 shadow-[0_18px_45px_-30px_rgba(15,23,42,0.22)] flex flex-col justify-center">
+                <div class="font-display text-6xl sm:text-7xl tracking-tight leading-none">
+                    <span class="text-ink">DAILY</span><span class="text-cobalt">MATMA</span>
                 </div>
 
-                <div class="font-serif text-5xl sm:text-7xl font-extrabold tracking-tight leading-none">
-                    <span class="text-ink">Daily</span><span class="text-primaryBlue">Matma</span>
-                </div>
-
-                <h1 class="mt-5 font-serif text-3xl sm:text-5xl font-bold text-ink leading-[1.12]">
-                    Matematyka, którą <span class="text-primaryBlue underline decoration-primaryBlue/30 decoration-4 underline-offset-8">naprawdę</span> rozumiesz.
+                <h1 class="mt-4 font-serif text-3xl sm:text-5xl font-bold text-ink leading-[1.12]">
+                    Matematyka, którą <span class="text-cobalt underline decoration-limeAccent decoration-4 underline-offset-8">naprawdę</span> rozumiesz.
                 </h1>
 
-                <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                    Konkretne nagrania, zestawy zadań do każdego tematu i logiczne podejście — bez wkuwania schematów na pamięć.
+                <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                    Konkretne tłumaczenia, zestawy zadań do każdego tematu i logiczne podejście zamiast wkuwania schematów na pamięć.
                 </p>
             </div>
 
-            <div class="lg:col-span-5 bg-gradient-to-br from-deepBlue via-primaryBlue to-blue-900 text-white rounded-[32px] p-8 sm:p-10 shadow-[0_20px_50px_-24px_rgba(29,78,216,0.55)] flex flex-col justify-between relative overflow-hidden">
-                <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+            <div class="lg:col-span-5 bg-oliveCard text-white rounded-[32px] p-8 sm:p-10 border border-limeAccent/25 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-limeAccent/15 blur-2xl pointer-events-none"></div>
 
                 <div>
-                    <div class="flex items-center justify-between gap-2 mb-5">
-                        <span class="font-mono text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 text-white border border-white/25">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="font-mono text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-limeAccent/15 text-limeAccent border border-limeAccent/30">
                             Wolne terminy
                         </span>
-                        <span class="font-mono text-xs text-blue-100">@dailymatma335</span>
+                        <span class="font-mono text-xs text-neutral-400">@dailymatma335</span>
                     </div>
 
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug">
                         Korepetycje indywidualne
                     </h2>
-                    <p class="mt-3 text-sm sm:text-base text-blue-100 leading-relaxed">
-                        Potrzebujesz nadrobić zaległości, przećwiczyć arkusze albo rozłożyć trudny dział na czynniki pierwsze? Napisz na TikToku i ustalimy termin.
+                    <p class="mt-3 text-sm sm:text-base text-neutral-300 leading-relaxed">
+                        Chcesz nadrobić zaległości albo przećwiczyć arkusze 1:1? Napisz na TikToku, a ustalimy termin.
                     </p>
                 </div>
 
                 <a href="https://www.tiktok.com/@dailymatma335" target="_blank" rel="noopener noreferrer"
-                   class="mt-8 w-full bg-white hover:bg-blue-50 text-deepBlue font-extrabold text-sm sm:text-base py-4 px-6 rounded-2xl transition flex items-center justify-center gap-2 shadow-md">
+                   class="mt-8 w-full bg-limeAccent hover:bg-lime-400 text-oliveCard font-extrabold text-sm sm:text-base py-4 px-6 rounded-2xl transition flex items-center justify-center gap-2">
                     Napisz na TikToku &rarr;
                 </a>
             </div>
         </section>
 
-        <!-- Duży pasek kursu ósmoklasisty -->
-        <section class="bg-white rounded-[32px] p-8 sm:p-10 border-2 border-primaryBlue/20 shadow-[0_18px_45px_-28px_rgba(11,25,56,0.28)]">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                <div class="space-y-2.5 max-w-2xl">
-                    <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primaryBlue">
-                        <span>Dostęp dożywotni</span>
-                        <span class="text-slate-300">•</span>
-                        <span>Pełny pakiet CKE</span>
-                    </div>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-ink">
-                        Kurs Ósmoklasisty
+        <!-- Sekcja kursu w stylu ze screena -->
+        <section aria-label="Oferta kursowa" class="space-y-5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-cobalt font-mono font-bold text-xs uppercase tracking-widest">OFERTA KURSOWA</span>
+                    <h2 class="font-display text-4xl sm:text-5xl tracking-wide uppercase mt-1">
+                        <span class="text-ink">JEDYNY TAKI </span><span class="text-cobalt">KURS</span>
                     </h2>
-                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                        Wideo z tłumaczeniem krok po kroku oraz zestawy zadań dopasowane do wymagań egzaminacyjnych — bez terminu ważności.
-                    </p>
                 </div>
+                <p class="text-neutral-500 text-sm max-w-md">
+                    Kompletne przygotowanie do egzaminu. Do każdego poddziału masz dedykowane wideo oraz zestaw zadań.
+                </p>
+            </div>
 
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0">
-                    <div class="sm:text-right mr-1">
-                        <div class="font-mono text-sm text-slate-400 line-through">300 zł</div>
-                        <div class="font-mono text-3xl sm:text-4xl font-extrabold text-ink leading-none">119 zł</div>
+            <div class="bg-oliveCard text-white rounded-[32px] p-8 sm:p-11 border-2 border-limeAccent/45 hover:border-limeAccent shadow-xl transition duration-300">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 bg-limeAccent/15 text-limeAccent text-xs font-bold tracking-wider uppercase px-3.5 py-1.5 rounded-full mb-5">
+                            <span class="w-2 h-2 rounded-full bg-limeAccent animate-pulse"></span>
+                            KURS KOMPLETNY • WIDEO + ZADANIA DO KAŻDEGO
+                        </div>
+                        <h3 class="text-3xl sm:text-4xl font-extrabold text-limeAccent mb-3 leading-tight">
+                            Kurs: Egzamin Ósmoklasisty z Matematyki
+                        </h3>
+                        <p class="text-neutral-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            Pełne przygotowanie krok po kroku. W każdym poddziale znajdziesz filmik z tłumaczeniem oraz zestaw zadań do samodzielnego przerobienia.
+                        </p>
                     </div>
 
-                    <a href="zadania.html"
-                       class="px-6 py-4 rounded-2xl border-2 border-primaryBlue/25 bg-blue-50/70 hover:bg-blue-100 text-deepBlue font-bold text-sm sm:text-base text-center transition">
-                        Zobacz spis treści
-                    </a>
+                    <div class="lg:col-span-5 flex flex-col lg:items-end justify-between border-t lg:border-t-0 lg:border-l border-white/15 pt-6 lg:pt-0 lg:pl-8">
+                        <div class="lg:text-right mb-6">
+                            <span class="text-xs text-neutral-400 uppercase tracking-wider block font-mono">Dostęp dożywotni</span>
+                            <div class="flex items-baseline lg:justify-end gap-3 mt-1">
+                                <span class="text-xl font-bold text-neutral-500 line-through font-mono">300 zł</span>
+                                <span class="text-4xl sm:text-5xl font-extrabold text-limeAccent font-mono">119 zł</span>
+                            </div>
+                        </div>
 
-                    <a href="https://buy.stripe.com/28EdRbgEBgsncY42BLg7e01" target="_blank" rel="noopener noreferrer"
-                       class="px-7 py-4 rounded-2xl bg-buyGreen hover:bg-buyGreenHover text-ink font-extrabold text-sm sm:text-base text-center transition shadow-md">
-                        Kupuję &rarr;
-                    </a>
+                        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                            <a href="zadania.html"
+                               class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold text-sm sm:text-base px-6 py-4 rounded-2xl transition flex items-center justify-center gap-2">
+                                Sprawdź kurs
+                            </a>
+                            <a href="https://buy.stripe.com/28EdRbgEBgsncY42BLg7e01" target="_blank" rel="noopener noreferrer"
+                               class="w-full sm:w-auto bg-limeAccent hover:bg-lime-400 text-oliveCard font-extrabold text-sm sm:text-base px-7 py-4 rounded-2xl transition flex items-center justify-center gap-2 shadow-lg">
+                                Kupuję &rarr;
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Infinite pytania bez kafelka i bez nagłówków FAQ -->
+        <!-- Infinite pytania: lewa strzałka po lewej, prawa po prawej, bez kafelka i bez nagłówków FAQ -->
         <section aria-label="Pytania" class="pt-2">
-            <div class="flex items-center justify-end gap-2.5 mb-5">
+            <div class="flex items-center gap-3 sm:gap-5">
                 <button type="button" id="q-prev" aria-label="Poprzednie pytanie"
-                        class="w-11 h-11 rounded-2xl border border-primaryBlue/25 bg-white hover:bg-primaryBlue hover:text-white text-deepBlue font-bold transition flex items-center justify-center">
+                        class="w-12 h-12 rounded-2xl border border-slate-900/15 bg-white hover:bg-oliveCard hover:text-limeAccent text-ink font-bold shrink-0 transition flex items-center justify-center shadow-sm">
                     &larr;
                 </button>
+
+                <div class="flex-1 overflow-hidden">
+                    <div id="infinite-questions" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 faq-slide-active"></div>
+                </div>
+
                 <button type="button" id="q-next" aria-label="Następne pytanie"
-                        class="w-11 h-11 rounded-2xl bg-primaryBlue hover:bg-deepBlue text-white font-bold transition flex items-center justify-center shadow-sm">
+                        class="w-12 h-12 rounded-2xl bg-oliveCard hover:bg-limeAccent text-limeAccent hover:text-oliveCard font-bold shrink-0 transition flex items-center justify-center shadow-sm">
                     &rarr;
                 </button>
             </div>
+        </section>
 
-            <div id="infinite-questions" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8"></div>
+        <!-- Krótkie O mnie -->
+        <section aria-label="O mnie" class="bg-white rounded-[32px] p-8 sm:p-10 border border-slate-900/10">
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-cobalt">O mnie</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-ink mt-1">
+                Cześć, jestem twórcą Daily Matma
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+                Pomagam uczniom zrozumieć matematykę bez zbędnego stresu i wkuwania na pamięć. Moim największym zainteresowaniem jest właśnie matematyka — wszystko zaczęło się od tego, że na początku lubiłem tłumaczyć zadania znajomym, a dziś pomagam już znacznie większej liczbie osób. Jako twórca TikToka <strong class="text-ink">Daily Matma</strong> pokazuję, że matematyka to po prostu moja pasja, którą można polubić.
+            </p>
         </section>
 
     </main>
 
-    <script type="module">
-        import { FAQ_QUESTIONS } from './faq/questions.js';
+    <script>
+        const FAQ_QUESTIONS = [
+            {
+                id: "01",
+                question: "Czy dostęp faktycznie jest dożywotni?",
+                answer: "Tak. Płacisz raz 119 zł (zamiast 300 zł) i wracasz do nagrań oraz zadań bez limitu czasu."
+            },
+            {
+                id: "02",
+                question: "Czy kurs ma sens, jeśli mam duże braki?",
+                answer: "Tak. Zaczynamy od podstaw i pokazujemy, jak zrozumieć treść zadania krok po kroku."
+            },
+            {
+                id: "03",
+                question: "Kiedy dostaję dostęp po płatności?",
+                answer: "Od razu po opłaceniu zamówienia przez Stripe — bez czekania na ręczne aktywowanie."
+            },
+            {
+                id: "04",
+                question: "Co jeśli utknę przy konkretnym zadaniu?",
+                answer: "Możesz napisać na TikToku @dailymatma335 albo umówić indywidualne korepetycje."
+            },
+            {
+                id: "05",
+                question: "Czy mogę uczyć się na telefonie lub tablecie?",
+                answer: "Tak. Materiały otwierają się w przeglądarce na komputerze, tablecie i smartfonie."
+            }
+        ];
 
         const VISIBLE_COUNT = 3;
         let offset = 0;
@@ -177,34 +235,44 @@
         const prevBtn = document.getElementById('q-prev');
         const nextBtn = document.getElementById('q-next');
 
-        function renderQuestions() {
+        function renderQuestions(direction = 0) {
             const total = FAQ_QUESTIONS.length;
             const items = [];
-
             for (let i = 0; i < VISIBLE_COUNT; i++) {
                 items.push(FAQ_QUESTIONS[(offset + i) % total]);
             }
 
+            container.style.setProperty('--slide-from', direction >= 0 ? '28px' : '-28px');
+            container.classList.remove('faq-slide-active');
+            container.classList.add('faq-slide-enter');
+
             container.innerHTML = items.map(item => `
-                <article class="py-2 pr-4 md:border-r md:border-blue-900/15 last:border-r-0">
-                    <div class="font-mono text-xs font-bold text-primaryBlue">${item.id}</div>
-                    <h3 class="font-bold text-lg sm:text-xl text-ink mt-1.5 leading-snug">${item.question}</h3>
-                    <p class="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed">${item.answer}</p>
+                <article class="py-2 md:pr-6 md:border-r md:border-slate-900/15 last:border-r-0">
+                    <div class="font-mono text-xs font-bold text-cobalt">${item.id}</div>
+                    <h3 class="font-bold text-lg text-ink mt-1.5 leading-snug">${item.question}</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">${item.answer}</p>
                 </article>
             `).join('');
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    container.classList.remove('faq-slide-enter');
+                    container.classList.add('faq-slide-active');
+                });
+            });
         }
 
         nextBtn.addEventListener('click', () => {
             offset = (offset + 1) % FAQ_QUESTIONS.length;
-            renderQuestions();
+            renderQuestions(1);
         });
 
         prevBtn.addEventListener('click', () => {
             offset = (offset - 1 + FAQ_QUESTIONS.length) % FAQ_QUESTIONS.length;
-            renderQuestions();
+            renderQuestions(-1);
         });
 
-        renderQuestions();
+        renderQuestions(0);
     </script>
 </body>
 </html>
